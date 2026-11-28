@@ -58073,7 +58073,7 @@ function WP() {
 			],
 			panes: [
 				pF("dock", "left", { opts: { entities: { tree: !0 } } }),
-				pF("cam camera.front_door", "right", { opts: { camera: {
+				pF("cam camera.street", "right", { opts: { camera: {
 					caption: !1,
 					badge: !1
 				} } }),
@@ -58323,12 +58323,12 @@ var KP, qP, JP, YP, XP, ZP, QP, $P, eF, tF, nF, rF, iF, aF, oF, sF, cF, lF, uF, 
 			attrs: { friendly_name: "Front Door Lock" }
 		},
 		{
-			id: "camera.front_door",
+			id: "camera.street",
 			state: "idle",
 			area: "entrance",
 			attrs: {
-				friendly_name: "Front Door",
-				entity_picture: "/demo/front-door.svg?token=demo",
+				friendly_name: "Street",
+				entity_picture: "/demo/street.jpg?token=demo",
 				supported_features: 0
 			}
 		},

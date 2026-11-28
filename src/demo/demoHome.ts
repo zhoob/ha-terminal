@@ -70,7 +70,7 @@ const DEFS: Def[] = [
   { id: 'binary_sensor.driveway_person', state: 'off', area: 'entrance', attrs: { friendly_name: 'Driveway Person', device_class: 'occupancy' } },
   { id: 'binary_sensor.bedroom_window', state: 'on', area: 'bedroom', attrs: { friendly_name: 'Bedroom Window', device_class: 'window' } },
   { id: 'lock.front_door', state: 'locked', area: 'entrance', attrs: { friendly_name: 'Front Door Lock' } },
-  { id: 'camera.front_door', state: 'idle', area: 'entrance', attrs: { friendly_name: 'Front Door', entity_picture: '/demo/front-door.svg?token=demo', supported_features: 0 } },
+  { id: 'camera.street', state: 'idle', area: 'entrance', attrs: { friendly_name: 'Street', entity_picture: '/demo/street.jpg?token=demo', supported_features: 0 } },
   {
     id: 'media_player.living_room_speaker',
     state: 'playing',
@@ -348,7 +348,7 @@ function demoViews() {
         card('chart sensor.home_power sensor.solar_power 24', 'half', { title: 'power today' }),
         card('cal calendar.family calendar.bin_day 7', 'half', { title: 'coming up' }),
       ],
-      panes: [docked('dock', 'left', { opts: { entities: { tree: true } } }), docked('cam camera.front_door', 'right', { opts: { camera: { caption: false, badge: false } } }), docked('doctor -q', 'right', { title: 'needs a look' })],
+      panes: [docked('dock', 'left', { opts: { entities: { tree: true } } }), docked('cam camera.street', 'right', { opts: { camera: { caption: false, badge: false } } }), docked('doctor -q', 'right', { title: 'needs a look' })],
     },
     {
       id: 'terminal',

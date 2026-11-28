@@ -9,7 +9,8 @@ cameras, media players, calendars, weather. There's nothing to configure to get 
 
 ![A clean view in the macOS frame: hafetch and today's timeline in the terminal, with a media player, the weather and a glance card in a dock beside it](docs/screenshots/hero.png)
 
-<sub>All screenshots are from the built-in demo home, not a real house.</sub>
+<sub>All screenshots are from the built-in demo home, not a real house. Camera picture: Adrien Olichon on
+[Unsplash](https://unsplash.com/photos/3wxT_HMkxb8).</sub>
 
 <details open>
 <summary><b>More views and themes</b> (click here to fold them away)</summary>
