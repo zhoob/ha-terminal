@@ -351,7 +351,8 @@ export function Cam({ hd, entity, opts = {} }: { hd: boolean; entity?: string; o
         <LiveCamera
           stream={stream}
           fallback={cam}
-          allowRetry
+          // With the badge hidden the picture stays clean: no "retry" pill either (it retries by itself anyway).
+          allowRetry={opts.badge !== false && !opts.hud}
           fit="contain"
           onAspect={setRatio}
           bare={opts.badge === false || !!opts.hud}

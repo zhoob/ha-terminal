@@ -9,7 +9,8 @@ import type { Connection } from 'home-assistant-js-websocket'
  * over Home Assistant's own connection and the signed-in user's login, so there's no token, address or Connect
  * screen at all. `token()` reads the current access token each time (Home Assistant refreshes it).
  */
-export type Host = { connection: Connection; token: () => string | undefined }
+/** rest: answers plain /api requests itself (the demo home); otherwise they go to Home Assistant. */
+export type Host = { connection: Connection; token: () => string | undefined; rest?: (path: string) => Promise<unknown> }
 let host: Host | null = null
 export const setHost = (h: Host) => {
   host = h

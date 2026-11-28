@@ -5,8 +5,21 @@ import { useEffect } from 'react'
 import { Toaster } from 'sonner'
 import { ConnectionNotice } from '@/components/ConnectionNotice'
 import { connectToHa } from '@/ha/connection'
+import { setHost } from '@/ha/savedConnection'
+import { usePermissions } from '@/ha/services'
 import { useHa } from '@/ha/store'
 import { TerminalView } from '@/terminal/TerminalView'
+
+// ?demo in the address: a pretend home instead of Home Assistant (src/demo), for trying it out and screenshots.
+// Its devices may be controlled for this visit only (nothing is saved to the Permissions list).
+// ?demo=<view> opens one of its views. The first visit saves the demo's own views in this browser and loads again.
+const demoParam = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('demo') : null
+if (demoParam !== null) {
+  const demo = await import('@/demo/demoHome')
+  if (demo.seedDemo(demoParam || null)) location.reload()
+  setHost({ connection: demo.demoConnection(), token: () => 'demo', rest: demo.demoRest })
+  usePermissions.setState({ allow: demo.DEMO_CONTROLLABLE, deny: [] })
+}
 
 const toastStyle: React.CSSProperties = { background: 'var(--t-popup)', color: 'var(--t-text)', border: '1px solid var(--t-border-strong)', borderRadius: '8px', fontFamily: 'var(--t-font)', fontSize: '12px' }
 

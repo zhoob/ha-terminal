@@ -7,6 +7,21 @@ dim things with a click or a typed command, and see what your home is doing at a
 It reads everything from your own Home Assistant, so it works with whatever you have: lights, switches, sensors,
 cameras, media players, calendars, weather. There's nothing to configure to get started.
 
+![A view with an entities card, weather, media player, glance, chart, calendar, camera and health check](docs/screenshots/home.png)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/terminal.png" alt="The command line: status, hafetch and dimming a lamp, with an entities card and live events log"><br><sub><b>The command line</b>, with docks on both sides</sub></td>
+    <td width="50%"><img src="docs/screenshots/retro.png" alt="The phosphor theme with ASCII weather, media player, live values, a day timeline and the explorer"><br><sub><b>Phosphor theme</b> with the ASCII looks</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/edit.png" alt="A view in edit mode, with the edit toolbar"><br><sub><b>Edit mode</b>: drag, resize and dock cards</sub></td>
+    <td width="50%"><img src="docs/screenshots/card-window.png" alt="The media player card's settings with a live preview"><br><sub><b>Card settings</b> with a live preview</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots are from the built-in demo home, not a real house.</sub>
+
 ## How it works
 
 HA Terminal adds a **Terminal** item to the Home Assistant sidebar. Open it and you're signed in already: it uses
@@ -74,6 +89,7 @@ view as a card.
 ## Also in the box
 
 - **Command palette** (Ctrl+Shift+P or F1): every action by name, plus every device and view (Ctrl+P).
+  ![The command palette over a view](docs/screenshots/palette.png)
 - **Themes**: built-in looks (ha-shell, pop, vs code, macOS, phosphor CRT, vapor CRT), light and dark modes, your
   own colours and fonts, and saved themes of your own. An optional CRT layer adds scanlines, glow and curved glass.
 - **Status bar** along the bottom: connection, weather, door, lights on, a clock, problems, or any entity you like.

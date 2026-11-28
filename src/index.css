@@ -449,9 +449,9 @@ body {
   background: #1349b0;
 }
 /* Fields: white with a clear border; blue when you're typing in them. */
-:root[data-menu-style='light'] .t-settings input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']),
-:root[data-menu-style='light'] .t-settings select,
-:root[data-menu-style='light'] .t-settings textarea {
+:root[data-menu-style='light'] .t-settings input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']):not(.t-raw *),
+:root[data-menu-style='light'] .t-settings select:not(.t-raw *),
+:root[data-menu-style='light'] .t-settings textarea:not(.t-raw *) {
   background: #ffffff;
   border-color: var(--t-border-strong);
 }
@@ -551,9 +551,9 @@ body {
   background: #3a7cea;
 }
 /* Fields: a darker well, no harsh outline until you're in it. */
-:root[data-menu-style='flat'] .t-settings input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']),
-:root[data-menu-style='flat'] .t-settings select,
-:root[data-menu-style='flat'] .t-settings textarea {
+:root[data-menu-style='flat'] .t-settings input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']):not(.t-raw *),
+:root[data-menu-style='flat'] .t-settings select:not(.t-raw *),
+:root[data-menu-style='flat'] .t-settings textarea:not(.t-raw *) {
   background: var(--t-pane);
   border-color: var(--t-border);
 }

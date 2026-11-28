@@ -28,6 +28,13 @@ Open http://127.0.0.1:5173 and connect with your Home Assistant's address and a 
 `HA_URL` and `VITE_HA_TOKEN`, and the dev server connects through its own proxy. `.env.local` is never shared and
 never built into the app. The dev server only listens on this computer (127.0.0.1).
 
+## Demo home
+
+Open http://127.0.0.1:5173/?demo to run against a pretend Home Assistant instead (`src/demo/demoHome.ts`): a small
+flat with lights, sensors, a speaker, a camera picture, weather, calendars and a day of history, where switching
+things works within the demo. Nothing connects to a real Home Assistant. The first visit saves three demo views in
+that browser; `?demo=terminal` or `?demo=retro` opens one of them. The README's screenshots come from it.
+
 ## Build the panel
 
 ```
