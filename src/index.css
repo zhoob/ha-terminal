@@ -1,0 +1,692 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/vt323";
+@import "@fontsource-variable/cascadia-code";
+@import "@fontsource/space-mono";
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/pixelify-sans/600.css";
+
+/*
+  Design tokens. Dark only. Each colour keeps one meaning:
+  accent (violet)  = active / on / primary action
+  pink             = secondary highlight (scenes, media)
+  success (green)  = OK / closed / connected
+  warning (amber)  = needs attention (open door, low battery)
+  error (red)      = failed / unavailable / disconnected
+*/
+@theme {
+  --color-bg: #0c0d12;
+  --color-card: #181924;
+  --color-raised: #1f2130;
+  --color-text: #f1f2f9;
+  --color-muted: #b3b6cb;
+  --color-accent: #7c6be8;
+  --color-pink: #ec6f8f;
+  --color-success: #43c6a0;
+  --color-warning: #f2b94b;
+  --color-error: #f0716a;
+
+  --radius-card: 18px;
+  --radius-pill: 999px;
+
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+/* Void: labels are quiet until you look at an orb; everything but the orbs fades when idle. */
+.void .void-label {
+  opacity: 0.6;
+}
+.void .void-orb:hover .void-label,
+.void .void-orb:focus-within .void-label,
+.void .void-label-strong {
+  opacity: 1;
+}
+.void .void-chrome {
+  transition: opacity 1.2s ease;
+}
+.void[data-idle='true'] .void-chrome,
+.void[data-idle='true'] .void-label {
+  opacity: 0;
+}
+.void[data-idle='true'] {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Void lens: the live picture fades in as the orb grows. */
+@keyframes void-lens-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.void-lens {
+  animation: void-lens-in 0.9s ease-out both;
+}
+.void .void-orb:has(.void-lens) .void-label {
+  display: none;
+}
+
+/* Terminal "phosphor" theme: soft glow and faint scanlines, like a CRT. */
+.tele-crt {
+  /* The glow is the text's own colour, so the phosphor effect works with any theme's palette (2026-11-20). */
+  text-shadow: 0 0 5px color-mix(in srgb, currentColor 55%, transparent);
+}
+.tele-scanlines {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Terminal "vapor" theme: a realistic late-90s CRT with a hint of vaporwave.
+   Faint colour fringing on text, fine scanlines, a barely-there aperture grille,
+   curved corners with a vignette, a slow rolling scan band and a tiny flicker. */
+
+.tele-vapor {
+  text-shadow:
+    0.55px 0 rgba(255, 60, 150, 0.32),
+    -0.55px 0 rgba(0, 205, 255, 0.32),
+    0 0 7px rgba(185, 103, 255, 0.22);
+}
+.tele-vapor-screen {
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(to right, rgba(255, 0, 90, 0.022) 0 1px, rgba(0, 255, 150, 0.018) 1px 2px, rgba(0, 120, 255, 0.022) 2px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgba(8, 0, 24, 0.62) 100%);
+  box-shadow:
+    inset 0 0 140px rgba(185, 103, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+  animation: tele-flicker 7s steps(1) infinite;
+}
+.tele-vapor-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, transparent 0%, rgba(220, 200, 255, 0.035) 50%, transparent 100%);
+  height: 22%;
+  animation: tele-roll 9s linear infinite;
+}
+@keyframes tele-roll {
+  from {
+    transform: translateY(-110%);
+  }
+  to {
+    transform: translateY(560%);
+  }
+}
+@keyframes tele-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.965;
+  }
+  48% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.985;
+  }
+  83% {
+    opacity: 1;
+  }
+}
+
+/* Terminal light mode. Near-white lamps get mixed toward ink so they still read. */
+:root[data-term-mode='light'] {
+  --t-lamp: 68%;
+}
+/* Daytime vapor: same CRT, lighter touch (dark scanlines and vignette look muddy on pastel). */
+:root[data-term-mode='light'] .tele-vapor {
+  text-shadow:
+    0.5px 0 rgba(255, 60, 150, 0.22),
+    -0.5px 0 rgba(0, 170, 230, 0.22);
+}
+:root[data-term-mode='light'] .tele-vapor-screen {
+  background:
+    repeating-linear-gradient(to bottom, rgba(60, 20, 110, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(to right, rgba(255, 0, 90, 0.018) 0 1px, rgba(0, 200, 150, 0.014) 1px 2px, rgba(0, 120, 255, 0.018) 2px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(120, 80, 170, 0.22) 100%);
+  box-shadow:
+    inset 0 0 120px rgba(214, 51, 143, 0.06),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Settings, the edit windows and the menus (user 2026-11-16): one standard, very readable look on every
+   theme, even phosphor or vapor, so setting things up is always easy. .t-settings sets a fixed neutral
+   palette (dark, or light in light mode) instead of the theme's. The theme's real values are kept as
+   *-raw on .t-settings-host (the overlay around a window), and terminal previews inside (.t-raw) put
+   them back, so they still show exactly what the terminal looks like. */
+.t-settings-host {
+  --t-bg-raw: var(--t-bg);
+  --t-pane-raw: var(--t-pane);
+  --t-surface-raw: var(--t-surface);
+  --t-raised-raw: var(--t-raised);
+  --t-popup-raw: var(--t-popup);
+  --t-hover-raw: var(--t-hover);
+  --t-sel-raw: var(--t-sel);
+  --t-text-raw: var(--t-text);
+  --t-text2-raw: var(--t-text2);
+  --t-muted-raw: var(--t-muted);
+  --t-dim-raw: var(--t-dim);
+  --t-border-raw: var(--t-border);
+  --t-border-strong-raw: var(--t-border-strong);
+  --t-border-soft-raw: var(--t-border-soft);
+  --t-border-hover-raw: var(--t-border-hover);
+  --t-dot-raw: var(--t-dot);
+  --t-cyan-raw: var(--t-cyan);
+  --t-violet-raw: var(--t-violet);
+  --t-green-raw: var(--t-green);
+  --t-amber-raw: var(--t-amber);
+  --t-red-raw: var(--t-red);
+  --t-pink-raw: var(--t-pink);
+  --t-font-raw: var(--t-font);
+  --t-radius-raw: var(--t-radius);
+}
+/* The standard palette: window → panels → rows and buttons → hover, each a clear step up. */
+.t-settings {
+  --t-bg: #0e0f13;
+  --t-pane: #15161b;
+  --t-surface: #1c1d23;
+  --t-raised: #25262e;
+  --t-popup: #1c1d23;
+  --t-hover: #2f3039;
+  --t-sel: #1f3a52;
+  --t-text: #f2f3f6;
+  --t-text2: #d9dbe3;
+  --t-muted: #b9bccb;
+  --t-dim: #9a9eb0;
+  --t-border: #383a45;
+  --t-border-strong: #545765;
+  --t-border-soft: #2a2c35;
+  --t-border-hover: #6b6f80;
+  --t-dot: #3a3d48;
+  --t-cyan: #7dd3fc;
+  --t-violet: #c4b5fd;
+  --t-green: #86efac;
+  --t-amber: #fcd34d;
+  --t-red: #fda4af;
+  --t-pink: #f9a8d4;
+  --t-font: 'Geist Mono Variable', ui-monospace, monospace;
+  --t-radius: 10px;
+  color: var(--t-text);
+  line-height: 1.6;
+  /* No theme effects (phosphor glow, vapor fringing) on the standard UI. */
+  text-shadow: none;
+  filter: none;
+}
+:root[data-term-mode='light'] .t-settings {
+  --t-bg: #f3f4f7;
+  --t-pane: #ffffff;
+  --t-surface: #f5f6f9;
+  --t-raised: #ffffff;
+  --t-popup: #ffffff;
+  --t-hover: #eceef3;
+  --t-sel: #d7e8f6;
+  --t-text: #17181d;
+  --t-text2: #33353e;
+  --t-muted: #4a4e5c;
+  --t-dim: #6a6e7e;
+  --t-border: #d5d7df;
+  --t-border-strong: #b3b6c2;
+  --t-border-soft: #e4e5eb;
+  --t-border-hover: #8e92a3;
+  --t-dot: #c9cbd4;
+  --t-cyan: #0369a1;
+  --t-violet: #6d4fd6;
+  --t-green: #15803d;
+  --t-amber: #b45309;
+  --t-red: #be123c;
+  --t-pink: #be185d;
+}
+/* Previews of the terminal keep the theme's real colours. */
+.t-settings .t-raw {
+  --t-bg: var(--t-bg-raw);
+  --t-pane: var(--t-pane-raw);
+  --t-surface: var(--t-surface-raw);
+  --t-raised: var(--t-raised-raw);
+  --t-popup: var(--t-popup-raw);
+  --t-hover: var(--t-hover-raw);
+  --t-sel: var(--t-sel-raw);
+  --t-text: var(--t-text-raw);
+  --t-text2: var(--t-text2-raw);
+  --t-muted: var(--t-muted-raw);
+  --t-dim: var(--t-dim-raw);
+  --t-border: var(--t-border-raw);
+  --t-border-strong: var(--t-border-strong-raw);
+  --t-border-soft: var(--t-border-soft-raw);
+  --t-border-hover: var(--t-border-hover-raw);
+  --t-dot: var(--t-dot-raw);
+  --t-cyan: var(--t-cyan-raw);
+  --t-violet: var(--t-violet-raw);
+  --t-green: var(--t-green-raw);
+  --t-amber: var(--t-amber-raw);
+  --t-red: var(--t-red-raw);
+  --t-pink: var(--t-pink-raw);
+  --t-font: var(--t-font-raw);
+  --t-radius: var(--t-radius-raw);
+}
+.t-settings .text-\[10px\] {
+  font-size: 12px;
+}
+.t-settings .text-\[11px\] {
+  font-size: 12.5px;
+}
+.t-settings .text-\[12px\] {
+  font-size: 13.5px;
+}
+/* Every settings page: its top-level sections get the same generous spacing. */
+.t-page > .flex-col {
+  row-gap: 3rem;
+}
+
+/* Cameras on a view card wider than a quarter fill the card's width, but never taller than the card can
+   show (78vh minus the header and caption), so a full-width camera stays on screen. */
+/* A pinned camera: centred in its pin and as large as the pin's height allows (16:9, under its caption). */
+.t-pin-cam {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.t-pin-cam .t-cam {
+  width: 100%;
+  max-width: min(100%, calc((100cqh - 2rem) * 16 / 9));
+}
+.t-card-fill .t-cam {
+  max-width: min(100%, calc((var(--card-h, 78vh) - 6.5rem) * 16 / 9));
+  width: 100%;
+}
+
+/* The Problems panel slides up from the status bar (terminal, 2026-11-20). */
+@keyframes t-panel-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.t-panel-up { animation: t-panel-up 160ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .t-panel-up { animation: none; } }
+
+/* CRT screen (terminal, 2026-11-20): --crt-k is 1 (subtle) or 1.8 (strong). */
+.crt-bloom {
+  /* A blurred, brightened copy of what's underneath, screened back over it: everything bright glows. */
+  backdrop-filter: blur(calc(3px * var(--crt-k))) brightness(1.25) saturate(1.3);
+  mix-blend-mode: screen;
+  opacity: calc(0.28 * var(--crt-k));
+}
+.crt-lines {
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / var(--crt-line-a, 0.16)) 0 var(--crt-thick, 1px), transparent var(--crt-thick, 1px) var(--crt-gap, 3px)),
+    repeating-linear-gradient(to right, rgb(255 40 40 / calc(0.035 * var(--crt-k))) 0 1px, rgb(40 255 80 / calc(0.035 * var(--crt-k))) 1px 2px, rgb(60 90 255 / calc(0.035 * var(--crt-k))) 2px 3px);
+}
+.crt-glass {
+  border-radius: calc(18px * var(--crt-k)) / calc(14px * var(--crt-k));
+  box-shadow:
+    0 0 0 60px #000,
+    inset 0 0 calc(70px * var(--crt-k)) calc(6px * var(--crt-k)) rgb(0 0 0 / 0.55);
+  background:
+    radial-gradient(ellipse 70% 45% at 28% 8%, rgb(255 255 255 / calc(0.05 * var(--crt-k))), transparent 70%),
+    radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / calc(0.22 * var(--crt-k))) 100%);
+}
+.crt-flicker {
+  background: #fff;
+  mix-blend-mode: overlay;
+  animation: crt-flicker 0.12s steps(2) infinite;
+  opacity: 0;
+}
+@keyframes crt-flicker {
+  0% { opacity: calc(0.012 * var(--crt-k)); }
+  50% { opacity: 0; }
+  100% { opacity: calc(0.02 * var(--crt-k)); }
+}
+@media (prefers-reduced-motion: reduce) { .crt-flicker { animation: none; } }
+
+/* The rolling beam: a soft bright band sweeping down the screen, like an old monitor's refresh. */
+.crt-roll {
+  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / calc(0.035 * var(--crt-k))) 45%, rgb(255 255 255 / calc(0.06 * var(--crt-k))) 50%, transparent);
+  mix-blend-mode: screen;
+  animation: crt-roll 7s linear infinite;
+}
+@keyframes crt-roll {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(400%); }
+}
+@media (prefers-reduced-motion: reduce) { .crt-roll { animation: none; display: none; } }
+
+/* ---------------------------------------------------------------------------------------------------------
+   Light menus (user 2026-11-21: the black "contrast" style felt flatter, "do the opposite"). On
+   :root[data-menu-style='light'] (Settings → Appearance → Menus & windows), every menu and window (.t-settings)
+   is a light sheet over the dark dashboard, whatever the theme: a grey window, white sections and rows, grey
+   section headers, near-black text, dark help text, real borders. Selections are a pale blue fill with a blue
+   outline; only the main button is solid blue. Terminal previews (.t-raw) still show the real theme. */
+:root[data-menu-style='light'] .t-settings {
+  --t-bg: #e9ebf0;
+  --t-pane: #f4f5f8;
+  --t-surface: #ffffff;
+  --t-raised: #ffffff;
+  --t-popup: #ffffff;
+  --t-hover: #e4e8f0;
+  --t-sel: #dbe7ff;
+  --t-text: #0b0c10;
+  --t-text2: #1d1f26;
+  --t-muted: #3d414c;
+  --t-dim: #5b606d;
+  --t-border: #cdd1da;
+  --t-border-strong: #9fa4b0;
+  --t-border-soft: #dfe2e8;
+  --t-border-hover: #6d7280;
+  --t-dot: #b8bcc6;
+  --t-cyan: #1859d1;
+  --t-violet: #5b3fd0;
+  --t-green: #157a37;
+  --t-amber: #a14b00;
+  --t-red: #c0122f;
+  --t-pink: #b3125e;
+  color-scheme: light;
+}
+/* Sections: white cards on the grey window, with a soft grey header bar. */
+:root[data-menu-style='light'] .t-settings .t-section {
+  background: var(--t-surface);
+  border-color: var(--t-border);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.06);
+}
+:root[data-menu-style='light'] .t-settings .t-section-head {
+  background: #eef0f4;
+}
+:root[data-menu-style='light'] .t-settings .t-section-head:hover {
+  background: #e6e9ef;
+}
+:root[data-menu-style='light'] .t-settings .t-list-head {
+  background: #eef0f4;
+}
+/* Selections: a pale blue fill, blue outline, dark text. */
+:root[data-menu-style='light'] .t-settings [role='radio'][aria-checked='true'],
+:root[data-menu-style='light'] .t-settings .t-choice-on {
+  background: #dbe7ff;
+  border-color: #1859d1;
+  color: #0b1f4d;
+  box-shadow: inset 0 0 0 1px #1859d1;
+}
+/* The main button: solid blue with white text. */
+:root[data-menu-style='light'] .t-settings .t-primary {
+  background: #1859d1;
+  border-color: #1859d1;
+  color: #ffffff;
+}
+:root[data-menu-style='light'] .t-settings .t-primary:hover {
+  background: #1349b0;
+}
+/* Fields: white with a clear border; blue when you're typing in them. */
+:root[data-menu-style='light'] .t-settings input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']),
+:root[data-menu-style='light'] .t-settings select,
+:root[data-menu-style='light'] .t-settings textarea {
+  background: #ffffff;
+  border-color: var(--t-border-strong);
+}
+:root[data-menu-style='light'] .t-settings input:focus-visible,
+:root[data-menu-style='light'] .t-settings select:focus-visible,
+:root[data-menu-style='light'] .t-settings textarea:focus-visible {
+  border-color: #1859d1;
+  box-shadow: 0 0 0 3px rgb(24 89 209 / 0.2);
+}
+/* The settings nav: the current page as a pale blue pill. */
+:root[data-menu-style='light'] .t-settings nav [aria-current='true'] {
+  background: #dbe7ff;
+  color: #0b1f4d;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------------------------------------
+   Dark flat menus (user 2026-11-21, experimental: in the dark style "there's a lot" of boxes inside boxes and
+   things are hard to see). On :root[data-menu-style='flat']: only a section is a box (one soft panel, no
+   outline, a clear step lighter than the window). Inside it everything is flat: lists, docks and sub-pages lose
+   their frames, rows lose their boxes and are split by thin lines, list headings are plain bold text over a
+   line. Brighter text; the picked choice is a filled pill. */
+:root[data-menu-style='flat'] .t-settings {
+  --t-bg: #101115;
+  --t-pane: #15161b;
+  --t-surface: #1f2027;
+  --t-raised: #2a2b34;
+  --t-popup: #1f2027;
+  --t-hover: #2e3039;
+  --t-sel: #2c4466;
+  --t-text: #f6f7fa;
+  --t-text2: #e4e6ec;
+  --t-muted: #c6c9d4;
+  --t-dim: #a6aab8;
+  --t-border: #33353f;
+  --t-border-strong: #4d505c;
+  --t-border-soft: #2a2c35;
+  --t-border-hover: #707484;
+  --t-dot: #43464f;
+  --t-cyan: #7cc8ff;
+  --t-violet: #c0b0ff;
+}
+/* The one box: a section. */
+:root[data-menu-style='flat'] .t-settings .t-section {
+  border: 0;
+  background: var(--t-surface);
+  box-shadow: none;
+  border-radius: 14px;
+}
+:root[data-menu-style='flat'] .t-settings .t-section-head {
+  background: transparent;
+  border-bottom: 1px solid var(--t-border);
+}
+:root[data-menu-style='flat'] .t-settings .t-section-head:hover {
+  background: var(--t-hover);
+}
+/* Lists, docks, sub-pages and page panels inside it: no frame, no fill. */
+:root[data-menu-style='flat'] .t-settings .t-list,
+:root[data-menu-style='flat'] .t-settings .t-panel {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+/* A list's heading: plain bold text over a line. */
+:root[data-menu-style='flat'] .t-settings .t-list-head {
+  background: transparent;
+  border-bottom: 1px solid var(--t-border-strong);
+  padding-left: 0.25rem;
+}
+/* Rows: no box, a thin line between them, lit up when you point at one. */
+:root[data-menu-style='flat'] .t-settings .t-row {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--t-border-soft);
+}
+:root[data-menu-style='flat'] .t-settings .t-row:hover {
+  background: var(--t-hover);
+  box-shadow: none;
+}
+/* The picked choice: a filled pill, white text. */
+:root[data-menu-style='flat'] .t-settings [role='radio'][aria-checked='true'],
+:root[data-menu-style='flat'] .t-settings .t-choice-on {
+  background: var(--t-sel);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+}
+/* The main button: filled accent. */
+:root[data-menu-style='flat'] .t-settings .t-primary {
+  background: #2f6fd6;
+  border-color: #2f6fd6;
+  color: #ffffff;
+}
+:root[data-menu-style='flat'] .t-settings .t-primary:hover {
+  background: #3a7cea;
+}
+/* Fields: a darker well, no harsh outline until you're in it. */
+:root[data-menu-style='flat'] .t-settings input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']),
+:root[data-menu-style='flat'] .t-settings select,
+:root[data-menu-style='flat'] .t-settings textarea {
+  background: var(--t-pane);
+  border-color: var(--t-border);
+}
+:root[data-menu-style='flat'] .t-settings input:focus-visible,
+:root[data-menu-style='flat'] .t-settings select:focus-visible,
+:root[data-menu-style='flat'] .t-settings textarea:focus-visible {
+  border-color: var(--t-cyan);
+}
+:root[data-menu-style='flat'] .t-settings nav [aria-current='true'] {
+  background: var(--t-sel);
+  color: #ffffff;
+}
+
+/* Dark flat, more colour (user 2026-11-21: "more experimental, add more colours… more contrast"). Every section
+   has its own hue (--sec, set by CardSection from its name): a bar along its top, a faint tint, a coloured icon
+   tile; inside it, list headings, their lines, row highlights and picked choices take that hue too. Brighter
+   accents, a gradient main button and a soft coloured glow in the window's corner. */
+:root[data-menu-style='flat'] .t-settings {
+  --t-cyan: #5fd0ff;
+  --t-violet: #b9a0ff;
+  --t-green: #5cf0a2;
+  --t-amber: #ffc94f;
+  --t-pink: #ff8bd2;
+  --t-red: #ff7489;
+}
+:root[data-menu-style='flat'] .t-settings[role='dialog'] {
+  background:
+    radial-gradient(ellipse 60% 45% at 0% 0%, color-mix(in oklab, var(--t-violet) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, color-mix(in oklab, var(--t-cyan) 9%, transparent), transparent 70%),
+    var(--t-pane);
+}
+:root[data-menu-style='flat'] .t-settings .t-section {
+  background: color-mix(in oklab, var(--sec, var(--t-cyan)) 7%, var(--t-surface));
+  box-shadow: inset 0 3px 0 var(--sec, var(--t-cyan));
+}
+:root[data-menu-style='flat'] .t-settings .t-section-head {
+  border-bottom-color: color-mix(in oklab, var(--sec, var(--t-cyan)) 35%, var(--t-border));
+}
+:root[data-menu-style='flat'] .t-settings .t-section-head:hover {
+  background: color-mix(in oklab, var(--sec, var(--t-cyan)) 10%, transparent);
+}
+:root[data-menu-style='flat'] .t-settings .t-sec-icon {
+  background: var(--sec, var(--t-cyan));
+  color: #0b0c10;
+}
+:root[data-menu-style='flat'] .t-settings .t-section .t-list-head {
+  border-bottom: 2px solid color-mix(in oklab, var(--sec, var(--t-cyan)) 70%, transparent);
+}
+:root[data-menu-style='flat'] .t-settings .t-section .t-list-head > span:nth-child(2),
+:root[data-menu-style='flat'] .t-settings .t-section .t-list-head > button:first-of-type {
+  color: var(--sec, var(--t-cyan));
+}
+:root[data-menu-style='flat'] .t-settings .t-section .t-list-head svg:first-child {
+  color: var(--sec, var(--t-cyan));
+}
+:root[data-menu-style='flat'] .t-settings .t-section .t-row:hover {
+  background: color-mix(in oklab, var(--sec, var(--t-cyan)) 14%, transparent);
+}
+/* Picked: a solid pill in the section's colour (cyan outside sections), dark text. */
+:root[data-menu-style='flat'] .t-settings [role='radio'][aria-checked='true'],
+:root[data-menu-style='flat'] .t-settings .t-choice-on {
+  background: var(--sec, var(--t-cyan));
+  color: #0b0c10;
+}
+:root[data-menu-style='flat'] .t-settings [role='radio'][aria-checked='true'] *,
+:root[data-menu-style='flat'] .t-settings .t-choice-on * {
+  color: #0b0c10;
+}
+:root[data-menu-style='flat'] .t-settings nav [aria-current='true'] {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--t-cyan) 30%, transparent), transparent);
+  box-shadow: inset 3px 0 0 var(--t-cyan);
+  color: #ffffff;
+}
+/* The main button: a cyan → violet gradient. */
+:root[data-menu-style='flat'] .t-settings .t-primary {
+  background: linear-gradient(100deg, var(--t-cyan), var(--t-violet));
+  border-color: transparent;
+  color: #0b0c10;
+  font-weight: 650;
+}
+:root[data-menu-style='flat'] .t-settings .t-primary:hover {
+  background: linear-gradient(100deg, var(--t-cyan), var(--t-violet));
+  filter: brightness(1.1);
+}
+:root[data-menu-style='flat'] .t-settings input:focus-visible,
+:root[data-menu-style='flat'] .t-settings select:focus-visible,
+:root[data-menu-style='flat'] .t-settings textarea:focus-visible {
+  border-color: var(--sec, var(--t-cyan));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--sec, var(--t-cyan)) 30%, transparent);
+}
+
+/* Pinned just below a JumpPage's sticky bar (its height is --jump-h; the settings scroller has 2.5rem top padding). */
+.t-under-jump {
+  top: calc(var(--jump-h, 0px) - 2.5rem);
+}
+/* A JumpPage keeps its own, tighter spacing (the 3rem page gap is for loose settings sections). */
+.t-page > .t-jump {
+  row-gap: 1.25rem;
+}
+
+/* The media player card's time and volume sliders: a thin track filled up to --pct, a round thumb. */
+.t-media-range {
+  appearance: none;
+  background: linear-gradient(to right, var(--t-cyan) var(--pct, 0%), var(--t-border-strong) var(--pct, 0%));
+  border-radius: 999px;
+  outline: none;
+}
+.t-media-range:disabled {
+  background: linear-gradient(to right, var(--t-muted) var(--pct, 0%), var(--t-border) var(--pct, 0%));
+}
+.t-media-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--t-text);
+  border: 2px solid var(--t-cyan);
+}
+.t-media-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--t-text);
+  border: 2px solid var(--t-cyan);
+}
+.t-media-range:disabled::-webkit-slider-thumb {
+  border-color: var(--t-muted);
+  opacity: 0;
+}
+.t-media-range:disabled::-moz-range-thumb {
+  border-color: var(--t-muted);
+  opacity: 0;
+}
+.t-media-range:focus-visible {
+  box-shadow: 0 0 0 2px var(--t-surface), 0 0 0 4px var(--t-cyan);
+}
