@@ -58088,6 +58088,37 @@ function WP() {
 			panes: [pF("dock", "left"), pF("events", "right")]
 		},
 		{
+			id: "focus",
+			name: "focus",
+			icon: "terminal",
+			terminal: "right",
+			noCrumbs: !0,
+			noMinimap: !0,
+			views: [],
+			panes: [
+				pF(`player ${e}`, "right", {
+					id: "p-focus-player",
+					opts: { media: { look: "modern" } },
+					noHeader: !0,
+					valign: "center"
+				}),
+				pF("weather weather.home", "right", {
+					id: "p-focus-weather",
+					opts: { weather: {
+						look: "modern",
+						count: 5
+					} },
+					noHeader: !0,
+					valign: "center"
+				}),
+				pF("glance sensor.living_room_temperature sensor.office_co2 lock.front_door person.alex", "right", {
+					id: "p-focus-glance",
+					noHeader: !0,
+					valign: "center"
+				})
+			]
+		},
+		{
 			id: "retro",
 			name: "retro",
 			icon: "terminal",
@@ -58106,14 +58137,30 @@ function WP() {
 function GP(e) {
 	try {
 		let t = !1;
-		if (localStorage.getItem("ha-terminal-demo-seeded") || (localStorage.setItem("ha-terminal-tabs", JSON.stringify({
-			tabs: WP(),
-			active: "home"
-		})), localStorage.setItem("ha-terminal-sync", JSON.stringify({
-			on: !1,
-			device: "demo",
-			synced: 0
-		})), localStorage.setItem("ha-terminal-demo-seeded", "1"), t = !0), e) {
+		if (!localStorage.getItem("ha-terminal-demo-seeded")) {
+			localStorage.setItem("ha-terminal-tabs", JSON.stringify({
+				tabs: WP(),
+				active: "home"
+			})), localStorage.setItem("ha-terminal-sync", JSON.stringify({
+				on: !1,
+				device: "demo",
+				synced: 0
+			}));
+			let e = (e, t) => localStorage.setItem(`react-resizable-panels:ha-term-split-${e}`, JSON.stringify(t));
+			e("page-home-wide:left:center:side", {
+				left: 22,
+				center: 56,
+				side: 22
+			}), e("page-focus-wide:center:side", {
+				center: 64,
+				side: 36
+			}), e("focus-right-p-focus-player-p-focus-weather-p-focus-glance", {
+				"p-focus-player": 34,
+				"p-focus-weather": 42,
+				"p-focus-glance": 24
+			}), localStorage.setItem("ha-terminal-demo-seeded", "1"), t = !0;
+		}
+		if (e) {
 			let n = JSON.parse(localStorage.getItem("ha-terminal-tabs") ?? "null");
 			n?.tabs?.some((t) => t.id === e) && n.active !== e && (n.active = e, localStorage.setItem("ha-terminal-tabs", JSON.stringify(n)), t = !0);
 		}

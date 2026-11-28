@@ -358,6 +358,21 @@ function demoViews() {
       panes: [docked('dock', 'left'), docked('events', 'right')],
     },
     {
+      // A clean one: the terminal, and a dock of nice cards beside it. No breadcrumbs or minimap.
+      id: 'focus',
+      name: 'focus',
+      icon: 'terminal',
+      terminal: 'right',
+      noCrumbs: true,
+      noMinimap: true,
+      views: [],
+      panes: [
+        docked(`player ${speaker}`, 'right', { id: 'p-focus-player', opts: { media: { look: 'modern' } }, noHeader: true, valign: 'center' }),
+        docked('weather weather.home', 'right', { id: 'p-focus-weather', opts: { weather: { look: 'modern', count: 5 } }, noHeader: true, valign: 'center' }),
+        docked('glance sensor.living_room_temperature sensor.office_co2 lock.front_door person.alex', 'right', { id: 'p-focus-glance', noHeader: true, valign: 'center' }),
+      ],
+    },
+    {
       id: 'retro',
       name: 'retro',
       icon: 'terminal',
@@ -384,6 +399,11 @@ export function seedDemo(view: string | null): boolean {
     if (!localStorage.getItem('ha-terminal-demo-seeded')) {
       localStorage.setItem('ha-terminal-tabs', JSON.stringify({ tabs: demoViews(), active: 'home' }))
       localStorage.setItem('ha-terminal-sync', JSON.stringify({ on: false, device: 'demo', synced: 0 }))
+      // Sizes that suit the demo's cards (the left dock's tree, and the focus view's dock).
+      const split = (id: string, sizes: Record<string, number>) => localStorage.setItem(`react-resizable-panels:ha-term-split-${id}`, JSON.stringify(sizes))
+      split('page-home-wide:left:center:side', { left: 22, center: 56, side: 22 })
+      split('page-focus-wide:center:side', { center: 64, side: 36 })
+      split('focus-right-p-focus-player-p-focus-weather-p-focus-glance', { 'p-focus-player': 34, 'p-focus-weather': 42, 'p-focus-glance': 24 })
       localStorage.setItem('ha-terminal-demo-seeded', '1')
       changed = true
     }
