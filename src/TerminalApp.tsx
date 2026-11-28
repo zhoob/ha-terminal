@@ -1,4 +1,6 @@
-// The app: connect to Home Assistant, show the Connect screen until there is a connection, then the Terminal.
+// The Terminal on its own (user 2026-11-28: "Terminal only" for the version to ship). The shipped edition's entry
+// renders this instead of App: connect to Home Assistant, show the Connect screen until there is a connection,
+// then the Terminal. No launcher and no other dashboards. scripts/export-terminal.mjs builds the edition from here.
 import { useEffect } from 'react'
 import { Toaster } from 'sonner'
 import { ConnectionNotice } from '@/components/ConnectionNotice'

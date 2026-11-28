@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Terminal",
+        "description": "Adds a Terminal item to your sidebar: a dashboard that works like a modern terminal and code editor. It uses your login, so there's nothing to set up."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "HA Terminal is already added. Find it as Terminal in the sidebar."
+    }
+  }
+}

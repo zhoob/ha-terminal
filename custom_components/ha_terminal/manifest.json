@@ -1,0 +1,14 @@
+{
+  "domain": "ha_terminal",
+  "name": "HA Terminal",
+  "codeowners": ["@zhoob"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom"],
+  "documentation": "https://github.com/zhoob/ha-terminal",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/zhoob/ha-terminal/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

@@ -45,6 +45,18 @@ export function ConnectionSettings() {
     }
   }
 
+  if (source === 'ha')
+    return (
+      <div className={cn(ui.panel, 'flex flex-col gap-1.5 px-5 py-4')}>
+        <div className={SECTION}>Connected now</div>
+        <p className="text-[var(--t-text)]">
+          <span className={status === 'connected' ? 'text-[var(--t-green)]' : 'text-[var(--t-red)]'}>●</span> {status === 'connected' ? 'Connected' : status} through Home Assistant
+          {version && <span className="text-[var(--t-dim)]"> · version {version}</span>}
+        </p>
+        <p className={ui.hint}>This dashboard runs inside Home Assistant and uses your login there. There’s nothing to set up.</p>
+      </div>
+    )
+
   return (
     <div className="flex flex-col gap-5">
       <div className={cn(ui.panel, 'flex flex-col gap-1.5 px-5 py-4')}>

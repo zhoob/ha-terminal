@@ -9,7 +9,7 @@ import {
   type Connection,
 } from 'home-assistant-js-websocket'
 import { toast } from 'sonner'
-import { savedConnection } from './savedConnection'
+import { hostConnection, savedConnection } from './savedConnection'
 import { useHa } from './store'
 
 let started = false
@@ -24,6 +24,18 @@ export async function connectToHa(): Promise<Connection | undefined> {
   started = true
 
   const { setStatus, setEntities } = useHa.getState()
+
+  // Inside Home Assistant: its own connection, already signed in.
+  const host = hostConnection()
+  if (host) {
+    const conn = host.connection
+    useHa.setState({ connection: conn })
+    setStatus('connected')
+    conn.addEventListener('disconnected', () => setStatus('reconnecting'))
+    conn.addEventListener('ready', () => setStatus('connected'))
+    subscribeEntities(conn, setEntities)
+    return conn
+  }
   // A connection saved on the Connect screen wins; otherwise the owner's .env token via the proxy.
   const saved = savedConnection()
   const token = saved?.token || (import.meta.env.VITE_HA_TOKEN as string | undefined)

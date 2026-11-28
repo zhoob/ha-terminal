@@ -1,7 +1,7 @@
 // Calendar events (REST) and weather forecast (websocket subscription).
 import { useEffect, useState } from 'react'
 import { useHa } from './store'
-import { haBase, haToken, savedConnection } from './savedConnection'
+import { haBase, haToken, savedConnection, connectionSource } from './savedConnection'
 
 export type CalendarEvent = {
   calendar: string
@@ -43,7 +43,7 @@ export function useCalendarEvents(calendarIds: string[], days: number) {
         const lists = await Promise.all(
           key.split(',').map(async (id) => {
             // Saved connection: that HA directly (needs HA's cors_allowed_origins for this page); otherwise the proxy.
-            const res = await fetch(`${savedConnection() ? haBase() : ''}/api/calendars/${encodeURIComponent(id)}?${qs}`, { headers: { Authorization: `Bearer ${token}` } })
+            const res = await fetch(`${savedConnection() && connectionSource() !== 'ha' ? haBase() : ''}/api/calendars/${encodeURIComponent(id)}?${qs}`, { headers: { Authorization: `Bearer ${token}` } })
             if (!res.ok) throw new Error(String(res.status))
             const raw = (await res.json()) as RawEvent[]
             return raw.map((e) => ({
